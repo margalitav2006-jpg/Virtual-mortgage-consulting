@@ -1,0 +1,10 @@
+# React
+node_modules/
+build/
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/

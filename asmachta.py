@@ -1,0 +1,11 @@
+import pandas as pd
+incomes_df = pd.read_csv('incomes.csv')
+expenses_df = pd.read_csv('expenses.csv')
+incomes_df = incomes_df.sort_values(by='אסמכתא', ascending=True)
+expenses_df = expenses_df.sort_values(by='אסמכתא', ascending=True)
+incomes_df.to_csv('incomes.csv', index=False, encoding='utf-8-sig')
+expenses_df.to_csv('expenses.csv', index=False, encoding='utf-8-sig')
+auth_summary_incomes_df = incomes_df['אסמכתא'].value_counts().reset_index()
+auth_summary_expenses_df = expenses_df['אסמכתא'].value_counts().reset_index()
+auth_summary_incomes_df.to_csv('auth_counts_incomes.csv', index=False, encoding='utf-8-sig')
+auth_summary_expenses_df.to_csv('auth_counts_expenses.csv', index=False, encoding='utf-8-sig')
